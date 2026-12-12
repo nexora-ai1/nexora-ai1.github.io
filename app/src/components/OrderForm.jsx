@@ -93,7 +93,7 @@ export default function OrderForm({ planId, setPlanId, openTerms, plans }) {
             {METHODS.map(([v, img, l]) => <button key={v} type="button" className="pay" data-m={v} aria-pressed={mth === v} disabled={bo && v !== "Bank transfer"} onClick={() => setMethod(v)}><img src={"img/" + img} alt="" />{l}{v === "Bank transfer" && <em>Best</em>}</button>)}
           </div>
           {bo && <p className="bnote bn">এই প্ল্যানে শুধু Bank transfer এ পেমেন্ট নেওয়া হয়।</p>}
-          <div className="paybox fade-in" id="paybox" key={mth}>
+          <div className="paybox fade-in" id="paybox" key={mth} data-m={mth}>
             {isB ? <>
               <div className="paybox-h"><img src="img/primebank.png?v=1" alt="" /><div><b>{BANK.name}</b><small>Bank transfer · send {amt}</small></div></div>
               <div className="prow"><span>Account no.</span><div><strong className="tnum">{BANK.account}</strong><CopyBtn value={BANK.account} /></div></div>

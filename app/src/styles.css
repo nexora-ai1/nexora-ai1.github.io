@@ -314,3 +314,12 @@ footer.foot{border-top:1px solid var(--line);background:var(--low);padding:32px 
 a.tab[href="#step1"]{color:#4059AA}a.tab[href="#step2"]{color:#C2410C}a.tab[href="#step3"]{color:#15803D}
 .btn-ok{background:#16A34A;border-color:#16A34A;color:#fff}
 .btn-ok:hover{background:#15803D;border-color:#15803D}
+/* payment method brand colors */
+[data-m="Bank transfer"]{--pm:#1D4E89}[data-m=bKash]{--pm:#E2136E}[data-m=Nagad]{--pm:#EC5B24}[data-m=Rocket]{--pm:#8C3494}[data-m=Upay]{--pm:#0072BC}
+.pay[data-m]:not(:disabled):hover{border-color:var(--pm)}
+.pay[data-m][aria-pressed=true]{border-color:var(--pm);background:color-mix(in srgb,var(--pm) 13%,#fff);color:color-mix(in srgb,var(--pm) 80%,#000);box-shadow:0 6px 16px -8px color-mix(in srgb,var(--pm) 70%,transparent)}
+.paybox[data-m]{border-color:color-mix(in srgb,var(--pm) 40%,#fff);background:linear-gradient(160deg,color-mix(in srgb,var(--pm) 12%,#fff),#fff 75%);box-shadow:inset 4px 0 0 var(--pm)}
+.paybox[data-m] .paybox-h b{color:color-mix(in srgb,var(--pm) 85%,#000)}
+.paybox[data-m] .prow strong{color:color-mix(in srgb,var(--pm) 70%,#000)}
+.paybox[data-m] .copy{color:var(--pm);border-color:color-mix(in srgb,var(--pm) 40%,#fff)}
+.paybox[data-m] .copy:hover{background:var(--pm);border-color:var(--pm);color:#fff}
