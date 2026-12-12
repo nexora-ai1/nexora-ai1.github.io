@@ -5,7 +5,6 @@ import { waSvg, fbSvg } from "./svg.js";
 import Header from "./components/Header.jsx";
 import Hero from "./components/Hero.jsx";
 import PlansSection from "./components/PlansSection.jsx";
-import Showcase from "./components/Showcase.jsx";
 import OrderForm from "./components/OrderForm.jsx";
 import Faq from "./components/Faq.jsx";
 import Footer from "./components/Footer.jsx";
@@ -56,7 +55,7 @@ export default function App() {
       const el = e.target; io.unobserve(el); el.classList.add("in");
       setTimeout(() => el.classList.remove("rv", "in"), 450 + parseFloat(el.style.getPropertyValue("--d") || 0) * 1000);
     }), { rootMargin: "0px 0px -8% 0px" });
-    [".sec-h", ".show", ".step", ".faqs details", ".fcol"].forEach(sel => document.querySelectorAll(sel).forEach(el => {
+    [".sec-h", ".step", ".faqs details", ".fcol"].forEach(sel => document.querySelectorAll(sel).forEach(el => {
       if (el.getBoundingClientRect().top < vh) return;
       const sib = [...el.parentElement.children].filter(x => x.matches(sel)).indexOf(el);
       el.style.setProperty("--d", (Math.min(sib, 3) * 0.05).toFixed(2) + "s");
@@ -72,7 +71,6 @@ export default function App() {
       <main>
         <Hero plans={plans} groups={GROUPS} />
         <PlansSection groups={GROUPS} plans={plans} onOrder={order} />
-        <Showcase plans={plans} onOrder={order} />
         <OrderForm planId={planId} setPlanId={setPlanId} openTerms={openTerms} plans={plans} />
         <Faq openTerms={openTerms} />
       </main>

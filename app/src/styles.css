@@ -150,21 +150,6 @@ nav.main a:hover{color:var(--ink)}
 .note img{width:24px;height:20px;object-fit:contain}
 .plan .btn{width:100%}
 
-/* showcase */
-.show{background:var(--low);border:1px solid var(--line);border-radius:var(--r-xl);padding:24px;display:grid;gap:24px;align-items:center}
-@media(min-width:1024px){.show{grid-template-columns:1fr 1fr}}
-.show-k{font:600 12px var(--body);letter-spacing:.4px;color:var(--pri);text-transform:uppercase}
-.show h3{font:700 24px/30px var(--head);letter-spacing:-.25px;margin-top:4px}
-.show p{margin:6px 0 0;color:var(--soft);font-size:14px;line-height:21px}
-.show .feats{margin:16px 0 20px}
-.sumbox{background:var(--card);border:1px solid var(--line);border-radius:var(--r-xl);padding:20px;display:flex;flex-direction:column;gap:2px}
-.sumbox-h{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:6px}
-.sumbox-h b{font:600 16px var(--body)}
-.srow{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line2);font-size:14px}
-.srow:last-child{border-bottom:0}
-.srow span{color:var(--soft)}
-.srow b{text-align:right;font-weight:600}
-.srow b.big{font:700 22px var(--head);color:var(--pri)}
 .fade-in{animation:fadeup .25s ease-out}
 
 /* order form */
