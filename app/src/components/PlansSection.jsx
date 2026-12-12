@@ -29,19 +29,19 @@ export default function PlansSection({ groups, plans, onOrder }) {
         {list.map(g => {
           const lead = g.items.find(p => p.pop) || g.items[g.items.length - 1], from = Math.min(...g.items.map(p => p.price));
           return (
-            <button type="button" key={g.id} className={"svc" + (g.highlight ? " hi" : "")} hidden={filter !== "all" && g.kind !== filter} onClick={() => show(g.id)} aria-haspopup="dialog">
+            <button type="button" key={g.id} className="svc" style={{ "--b": g.color }} hidden={filter !== "all" && g.kind !== filter} onClick={() => show(g.id)} aria-haspopup="dialog">
               <span style={{ display: "flex", flexDirection: "column", gap: 12 }}>
                 <span className="svc-top"><span className={"bico " + lead.icon} dangerouslySetInnerHTML={{ __html: icons[lead.icon] }} /><span className="chip chip-mid">{g.items.length} {g.items.length > 1 ? "packs" : "pack"}</span></span>
                 <span><span className="svc-t">{g.title}</span><span className="svc-s bn">{g.short}</span></span>
                 <span className="from">from <b className="tnum">{tk(from)}</b></span>
               </span>
-              <span className={"btn " + (g.highlight ? "btn-pri" : "btn-sec")}>View packs <Icon n="arrow" /></span>
+              <span className="btn btn-sec">View packs <Icon n="arrow" /></span>
             </button>
           );
         })}
       </div>
       {list.map(g => (
-        <dialog key={g.id} className="dlg" id={"packs-" + g.id} aria-labelledby={"pt-" + g.id} ref={el => { refs.current[g.id] = el; }}
+        <dialog key={g.id} className="dlg brand" style={{ "--b": g.color }} id={"packs-" + g.id} aria-labelledby={"pt-" + g.id} ref={el => { refs.current[g.id] = el; }}
           onClick={e => { if (e.target === e.currentTarget) hide(g.id); }}>
           <div className="dlg-h"><h3 id={"pt-" + g.id}>{g.title} <span className="bn">· {g.sub}</span></h3><button type="button" className="dlg-x" aria-label="Close" onClick={() => hide(g.id)}><Icon n="close" /></button></div>
           <div className="dlg-b">
