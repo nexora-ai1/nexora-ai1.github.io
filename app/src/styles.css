@@ -129,14 +129,12 @@ nav.main a:hover{color:var(--ink)}
 @media(min-width:1024px){.packs.n3{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .packs.n1{max-width:520px;margin:0 auto;width:100%}
 .plan{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r-xl);padding:22px;display:flex;flex-direction:column;gap:14px}
-.plan.pop{border:2px solid var(--pri)}
 .plan .badge{position:absolute;top:-12px;right:18px}
 .plan-hd{display:flex;align-items:center;gap:12px}
 .plan-hd h3{font:700 20px/24px var(--head)}
 .plan-hd .chip{margin-top:4px}
 .price{background:var(--low);border:1px solid var(--line2);border-radius:var(--r-lg);padding:12px 16px}
 .price b{display:block;font:700 34px/1.1 var(--head);letter-spacing:-.5px}
-.plan.pop .price b{color:var(--pri)}
 .price small{color:var(--soft);font:600 13px var(--body)}
 .best{margin:0;font-size:14px;color:var(--soft)}
 .best b{color:var(--ink);font-weight:600}
@@ -289,11 +287,9 @@ footer.foot{border-top:1px solid var(--line);background:var(--low);padding:32px 
 .svc[style]:hover .btn-sec{background:var(--b);border-color:var(--b);color:#fff}
 .dlg.brand .dlg-h{background:linear-gradient(180deg,color-mix(in srgb,var(--b) 14%,#fff),#fff);border-bottom-color:color-mix(in srgb,var(--b) 35%,#fff)}
 .dlg.brand .plan{border-color:color-mix(in srgb,var(--b) 35%,#fff)}
-.dlg.brand .plan.pop{border-color:var(--b)}
 .dlg.brand .plan .badge{background:color-mix(in srgb,var(--b) 16%,#fff);color:color-mix(in srgb,var(--b) 75%,#000)}
 .dlg.brand .price{background:color-mix(in srgb,var(--b) 8%,#fff);border-color:color-mix(in srgb,var(--b) 25%,#fff)}
 .dlg.brand .price b{color:color-mix(in srgb,var(--b) 85%,#000)}
-.dlg.brand .plan .btn-pri{background:var(--b);border-color:var(--b);color:#fff}
 .dlg.brand .plan .btn-sec{border-color:color-mix(in srgb,var(--b) 45%,#fff);color:color-mix(in srgb,var(--b) 80%,#000)}
 /* plan cards: brand color on hover */
 .plan{transition:border-color .15s,transform .15s,box-shadow .15s,background .15s}

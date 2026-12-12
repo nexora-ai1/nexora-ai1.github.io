@@ -12,7 +12,7 @@ export default function PlanCard({ p, onOrder }) {
       <p className="best"><b>Best for:</b> {p.best}</p>
       <ul className="feats">{p.f.map(x => <li key={x}><Icon n="check" /><span>{x}</span></li>)}</ul>
       {p.bankOnly && <p className="note"><img src="img/primebank.png?v=1" alt="" />Bank payment only</p>}
-      <a className={"btn " + (p.pop ? "btn-pri" : "btn-sec")} href="#order" onClick={() => onOrder(p.id)} aria-label={`Order ${p.name} ${p.tag}`}>Order now <Icon n="arrow" /></a>
+      <a className="btn btn-sec" href="#order" onClick={() => onOrder(p.id)} aria-label={`Order ${p.name} ${p.tag}`}>Order now <Icon n="arrow" /></a>
     </article>
   );
 }
