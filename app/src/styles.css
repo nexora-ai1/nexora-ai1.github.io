@@ -295,3 +295,9 @@ footer.foot{border-top:1px solid var(--line);background:var(--low);padding:32px 
 .dlg.brand .price b{color:color-mix(in srgb,var(--b) 85%,#000)}
 .dlg.brand .plan .btn-pri{background:var(--b);border-color:var(--b);color:#fff}
 .dlg.brand .plan .btn-sec{border-color:color-mix(in srgb,var(--b) 45%,#fff);color:color-mix(in srgb,var(--b) 80%,#000)}
+/* plan cards: brand color on hover */
+.plan{transition:border-color .15s,transform .15s,box-shadow .15s,background .15s}
+.plan .btn{transition:background .15s,border-color .15s,color .15s}
+.dlg.brand .plan:hover{border-color:var(--b);transform:translateY(-3px);background:linear-gradient(180deg,color-mix(in srgb,var(--b) 9%,#fff),#fff 55%);box-shadow:inset 0 0 0 1px var(--b),0 16px 32px -18px color-mix(in srgb,var(--b) 70%,transparent)}
+.dlg.brand .plan:hover .btn-sec{background:var(--b);border-color:var(--b);color:#fff}
+.dlg.brand .plan:hover .badge{background:var(--b);color:#fff}
