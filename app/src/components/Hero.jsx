@@ -19,6 +19,17 @@ export default function Hero({ plans, groups, onOrder }) {
           </div>
         </div>
         <div className="bento" aria-label="Price list">
+          <div className="art" aria-hidden="true">
+            <div className="art-win">
+              <div className="art-bar"><i /><i /><i /><span>AI Workspace</span></div>
+              <div className="art-body">
+                <div className="art-ok"><Icon n="check" />Subscription active<b>PRO</b></div>
+                <div className="art-msg me">Write my essay intro</div>
+                <div className="art-msg ai"><span className="art-spark">✦</span><span className="art-lines"><i /><i /><i /></span></div>
+              </div>
+            </div>
+            {["gpt", "claude", "gemini", "grok", "youtube", "eleven"].map((k, i) => <span key={k} className={"art-ico bico " + k + " a" + i} dangerouslySetInnerHTML={{ __html: icons[k] }} />)}
+          </div>
           <div className="plist">
             <div className="plist-h"><b>Price list</b><span className="chip chip-ok"><span className="live" />Available now</span></div>
             {rows.map(({ g, p }) => (
