@@ -376,3 +376,10 @@ a.stab[aria-current=step]{background:var(--t);border-color:var(--t);color:#fff;b
 .pills li{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);font:600 13px var(--body)}
 .pills li:nth-child(1){color:#9B2F00}.pills li:nth-child(2){color:#4059AA}.pills li:nth-child(3){color:#15803D}
 .pills svg{width:16px;height:16px}
+/* footer contact icons */
+.fcol a.fsoc{display:inline-flex;align-items:center;gap:10px;color:var(--ink);font-weight:600}
+.sico{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none;transition:transform .15s}
+.sico svg{width:18px;height:18px}
+.sico.wa{background:#25D366}.sico.fb{background:#1877F2}
+.fcol a.fsoc:hover .sico{transform:scale(1.08)}
+.fcol a.fsoc:hover{color:var(--pri)}
