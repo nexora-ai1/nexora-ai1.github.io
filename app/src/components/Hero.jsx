@@ -10,7 +10,7 @@ export default function Hero({ plans, groups }) {
       <section className="hero" id="top"><div className="wrap hero-grid">
         <div className="hero-l">
           <h1>Premium AI Subscriptions at the <span>Best Price</span></h1>
-          <p className="lead">Get <b className="hb" style={{ "--b": "#10A37F" }}>ChatGPT</b>, <b className="hb" style={{ "--b": "#D97757" }}>Claude</b>, <b className="hb" style={{ "--b": "#7C5CFF" }}>Gemini</b>, <b className="hb" style={{ "--b": "#334155" }}>Grok</b>, <b className="hb" style={{ "--b": "#FF0033" }}>YouTube Premium</b> and creator tools activated on your own email, with <b className="hl-ok">full warranty</b> and fast ordering on <b className="hl-ok">WhatsApp</b>.</p>
+          <p className="lead">Get <b className="hb" style={{ "--b": "#10A37F" }}>ChatGPT</b>, <b className="hb" style={{ "--b": "#D97757" }}>Claude</b>, <b className="hb" style={{ "--b": "#7C5CFF" }}>Gemini</b>, <b className="hb" style={{ "--b": "#334155" }}>Grok</b>, <b className="hb" style={{ "--b": "#FF0033" }}>YouTube Premium</b> and creator tools activated on your own email, with <b className="hl-ok">full warranty</b>.</p>
           <div className="cta">
             <a className="btn btn-pri btn-lg" href="#plans">View Plans</a>
             <a className="btn btn-ok-soft btn-lg" href="#order">Order Now <Icon n="arrow" /></a>
