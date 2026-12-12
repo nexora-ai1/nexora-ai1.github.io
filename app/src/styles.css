@@ -184,8 +184,7 @@ nav.main a:hover{color:var(--ink)}
 .btn-wa:hover{background:#15803d}
 
 /* FAQ */
-.faqs{display:grid;gap:16px}
-@media(min-width:768px){.faqs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.faqs{display:grid;gap:10px}
 .faqs details{background:var(--card);border:1px solid var(--line);border-radius:var(--r-xl);padding:16px;transition:border-color .15s}
 .faqs details:hover,.faqs details[open]{border-color:var(--pri)}
 .faqs summary,.terms summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;font:600 16px/24px var(--body)}

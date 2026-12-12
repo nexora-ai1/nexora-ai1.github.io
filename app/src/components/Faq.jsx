@@ -1,3 +1,4 @@
+import { forwardRef } from "react";
 import Icon from "./Icon.jsx";
 
 const FAQ = [
@@ -9,14 +10,19 @@ const FAQ = [
   ["Refund পাওয়া যায়?", "Active করার আগে বাতিল করলে বা আমরা Active করতে না পারলে পুরো টাকা ফেরত দেওয়া হয়। Active হওয়ার পর Warranty অনুযায়ী ঠিক বা রিপ্লেস করা হয়।"]
 ];
 
-export default function Faq({ openTerms }) {
+// FAQ popup (opened from the footer / header "FAQ" links or #faq)
+const Faq = forwardRef(function Faq({ close, openTerms }, ref) {
   return (
-    <section className="sec" id="faq"><div className="wrap">
-      <div className="sec-h"><div><h2>Frequently asked questions</h2><p>Clear answers on activation, warranty and local payments.</p></div></div>
-      <div className="faqs bn">
-        {FAQ.map(([q, a], i) => <details key={q} open={i === 0 ? true : undefined}><summary>{q}<Icon n="more" /></summary><p>{a}</p></details>)}
+    <dialog className="dlg narrow" id="faq" aria-labelledby="faqT" ref={ref} onClick={e => { if (e.target === e.currentTarget) close(); }}>
+      <div className="dlg-h"><h3 id="faqT">Frequently asked questions</h3><button type="button" className="dlg-x" aria-label="Close" onClick={close}><Icon n="close" /></button></div>
+      <div className="dlg-b">
+        <div className="faqs one bn">
+          {FAQ.map(([q, a], i) => <details key={q} open={i === 0 ? true : undefined}><summary>{q}<Icon n="more" /></summary><p>{a}</p></details>)}
+        </div>
+        <p className="faq-more">Full details: <a href="#terms" onClick={e => { e.preventDefault(); close(); openTerms(); }}>Terms &amp; refund policy</a></p>
       </div>
-      <p className="faq-more">Full details: <a href="#terms" onClick={e => { e.preventDefault(); openTerms(); }}>Terms &amp; refund policy</a></p>
-    </div></section>
+    </dialog>
   );
-}
+});
+
+export default Faq;

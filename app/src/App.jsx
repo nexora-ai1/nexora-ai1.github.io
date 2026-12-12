@@ -28,7 +28,7 @@ const plans = allPlans.filter(p => !p.until || new Date(p.until).getTime() >= Da
 
 export default function App() {
   const [planId, setPlanId] = useState("");
-  const terms = useRef(null);
+  const terms = useRef(null), faq = useRef(null);
 
   const order = useCallback(id => {
     setPlanId(id);
@@ -38,13 +38,18 @@ export default function App() {
 
   const openTerms = useCallback(() => { const d = terms.current; if (d && !d.open) d.showModal ? d.showModal() : d.setAttribute("open", ""); }, []);
   const closeTerms = useCallback(() => { const d = terms.current; if (d && d.open) d.close ? d.close() : d.removeAttribute("open"); }, []);
+  const openFaq = useCallback(() => { const d = faq.current; if (d && !d.open) d.showModal ? d.showModal() : d.setAttribute("open", ""); }, []);
+  const closeFaq = useCallback(() => { const d = faq.current; if (d && d.open) d.close ? d.close() : d.removeAttribute("open"); }, []);
 
-  // #terms links open the policy popup
+  // #terms and #faq links (and those hashes in the URL) open their popups
   useEffect(() => {
-    const fromHash = () => { if (location.hash === "#terms") openTerms(); };
-    fromHash(); addEventListener("hashchange", fromHash);
-    return () => removeEventListener("hashchange", fromHash);
-  }, [openTerms]);
+    const open = h => h === "#terms" ? (openTerms(), true) : h === "#faq" ? (openFaq(), true) : false;
+    const onClick = e => { const a = e.target.closest && e.target.closest('a[href="#faq"],a[href="#terms"]'); if (a && open(a.getAttribute("href"))) e.preventDefault(); };
+    open(location.hash);
+    const onHash = () => open(location.hash);
+    addEventListener("hashchange", onHash); document.addEventListener("click", onClick);
+    return () => { removeEventListener("hashchange", onHash); document.removeEventListener("click", onClick); };
+  }, [openTerms, openFaq]);
 
   // sections fade in as they scroll into view
   useEffect(() => {
@@ -55,7 +60,7 @@ export default function App() {
       const el = e.target; io.unobserve(el); el.classList.add("in");
       setTimeout(() => el.classList.remove("rv", "in"), 450 + parseFloat(el.style.getPropertyValue("--d") || 0) * 1000);
     }), { rootMargin: "0px 0px -8% 0px" });
-    [".sec-h", ".step", ".faqs details", ".fcol"].forEach(sel => document.querySelectorAll(sel).forEach(el => {
+    [".sec-h", ".step", ".fcol"].forEach(sel => document.querySelectorAll(sel).forEach(el => {
       if (el.getBoundingClientRect().top < vh) return;
       const sib = [...el.parentElement.children].filter(x => x.matches(sel)).indexOf(el);
       el.style.setProperty("--d", (Math.min(sib, 3) * 0.05).toFixed(2) + "s");
@@ -72,10 +77,10 @@ export default function App() {
         <Hero plans={plans} groups={GROUPS} />
         <PlansSection groups={GROUPS} plans={plans} onOrder={order} />
         <OrderForm planId={planId} setPlanId={setPlanId} openTerms={openTerms} plans={plans} groups={GROUPS} />
-        <Faq openTerms={openTerms} />
       </main>
       <Footer openTerms={openTerms} />
       <TermsDialog ref={terms} close={closeTerms} />
+      <Faq ref={faq} close={closeFaq} openTerms={openTerms} />
       <a className="fab fab-fb" href={FB_LINK} target="_blank" rel="noopener" aria-label="Facebook page" dangerouslySetInnerHTML={{ __html: fbSvg }} />
       <a className="fab fab-wa" href={WA_LINK} target="_blank" rel="noopener" aria-label="Chat on WhatsApp" dangerouslySetInnerHTML={{ __html: waSvg }} />
     </>
