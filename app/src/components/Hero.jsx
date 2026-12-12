@@ -2,9 +2,7 @@ import Icon from "./Icon.jsx";
 import { tk } from "../config.js";
 import { icons } from "../svg.js";
 
-export default function Hero({ plans, groups, onOrder }) {
-  // one main plan per service: the "Most Popular" one, else the cheapest
-  const rows = groups.map(g => { const it = plans.filter(p => p.cat === g.cat).sort((a, b) => a.price - b.price); return it.length ? { g, p: it.find(p => p.pop) || it[0] } : null; }).filter(Boolean);
+export default function Hero({ plans, groups }) {
   const svc = groups.filter(g => plans.some(p => p.cat === g.cat)).length;
   const min = Math.min(...plans.map(p => p.price));
   return (
@@ -18,7 +16,7 @@ export default function Hero({ plans, groups, onOrder }) {
             <a className="btn btn-ok-soft btn-lg" href="#order">Order Now <Icon n="arrow" /></a>
           </div>
         </div>
-        <div className="bento" aria-label="Price list">
+        <div className="bento" aria-label="Highlights">
           <div className="art" aria-hidden="true">
             <div className="art-win">
               <div className="art-bar"><i /><i /><i /><span>AI Workspace</span></div>
@@ -29,17 +27,6 @@ export default function Hero({ plans, groups, onOrder }) {
               </div>
             </div>
             {["gpt", "claude", "gemini", "grok", "youtube", "eleven"].map((k, i) => <span key={k} className={"art-ico bico " + k + " a" + i} dangerouslySetInnerHTML={{ __html: icons[k] }} />)}
-          </div>
-          <div className="plist">
-            <div className="plist-h"><b>Price list</b><span className="chip chip-ok"><span className="live" />Available now</span></div>
-            {rows.map(({ g, p }) => (
-              <a key={p.id} className="prow2" href="#order" style={{ "--b": g.color }} onClick={() => onOrder(p.id)} aria-label={`Order ${p.name} ${p.tag} for ${tk(p.price)}`}>
-                <span className={"bico " + p.icon} dangerouslySetInnerHTML={{ __html: icons[p.icon] }} />
-                <span className="prow2-t"><b>{p.name} {p.tag}</b><small>{p.dur || "1 month"}</small></span>
-                <span className="prow2-p tnum">{tk(p.price)}</span>
-                <span className="prow2-go"><Icon n="arrow" /></span>
-              </a>
-            ))}
           </div>
           <ul className="pills" id="why">
             <li><Icon n="shield" />Full warranty</li>

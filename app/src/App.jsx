@@ -69,7 +69,7 @@ export default function App() {
       <Effects />
       <Header />
       <main>
-        <Hero plans={plans} groups={GROUPS} onOrder={order} />
+        <Hero plans={plans} groups={GROUPS} />
         <PlansSection groups={GROUPS} plans={plans} onOrder={order} />
         <OrderForm planId={planId} setPlanId={setPlanId} openTerms={openTerms} plans={plans} groups={GROUPS} />
         <Faq openTerms={openTerms} />
