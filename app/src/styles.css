@@ -352,3 +352,9 @@ a.tab[href="#step1"]{color:#4059AA}a.tab[href="#step2"]{color:#C2410C}a.tab[href
 .ftab .ripple{background:rgba(255,255,255,.35)}
 .sm-pill{margin-left:auto;padding:5px 12px;border-radius:999px;background:var(--pm,var(--pri));color:#fff;font:700 13px var(--body);letter-spacing:.2px;box-shadow:0 6px 14px -6px color-mix(in srgb,var(--pm,var(--pri)) 80%,transparent)}
 .fpay img{width:30px;height:20px;object-fit:contain;background:#fff;border-radius:4px}
+/* order step tabs: current step filled with its color */
+.stab[href="#step1"]{--t:#4059AA}.stab[href="#step2"]{--t:#C2410C}.stab[href="#step3"]{--t:#15803D}
+a.stab{color:color-mix(in srgb,var(--t) 80%,#000)}
+a.stab:hover{color:var(--t);background:color-mix(in srgb,var(--t) 9%,#fff)}
+a.stab[aria-current=step]{background:var(--t);border-color:var(--t);color:#fff;box-shadow:0 6px 16px -8px color-mix(in srgb,var(--t) 80%,transparent)}
+.stab .ripple{background:rgba(255,255,255,.35)}

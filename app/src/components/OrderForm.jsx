@@ -17,6 +17,7 @@ export default function OrderForm({ planId, setPlanId, openTerms, plans, groups 
   const [method, setMethod] = useState("Bank transfer");
   const [f, setF] = useState({ name: "", email: "", sender: "", trx: "" });
   const [err, setErr] = useState("");
+  const [cur, setCur] = useState(1);   // highlighted step tab
   const [ready, setReady] = useState(null);   // { text, link } after a valid order
   const totalRef = useRef(null);
   const [shown, setShown] = useState(null);   // animated total (number) while counting
@@ -72,20 +73,20 @@ export default function OrderForm({ planId, setPlanId, openTerms, plans, groups 
       <div className="sec-h">
         <div><h2>Order your plan</h2><p>Three quick steps. Your order is sent straight to us on WhatsApp.</p></div>
         <div className="tabs" aria-label="Steps">
-          <a className="tab" href="#step1" onClick={() => flash("step1")} style={{ textDecoration: "none" }}>1 · Plan</a>
-          <a className="tab" href="#step2" onClick={() => flash("step2")} style={{ textDecoration: "none" }}>2 · Payment</a>
-          <a className="tab" href="#step3" onClick={() => flash("step3")} style={{ textDecoration: "none" }}>3 · Confirm</a>
+          <a className="tab stab" href="#step1" aria-current={cur === 1 ? "step" : undefined} onClick={() => { setCur(1); flash("step1"); }} style={{ textDecoration: "none" }}>1 · Plan</a>
+          <a className="tab stab" href="#step2" aria-current={cur === 2 ? "step" : undefined} onClick={() => { setCur(2); flash("step2"); }} style={{ textDecoration: "none" }}>2 · Payment</a>
+          <a className="tab stab" href="#step3" aria-current={cur === 3 ? "step" : undefined} onClick={() => { setCur(3); flash("step3"); }} style={{ textDecoration: "none" }}>3 · Confirm</a>
         </div>
       </div>
       <form id="f" className="order" noValidate onSubmit={submit}>
-        <div className="step" id="step1">
+        <div className="step" id="step1" onFocus={() => setCur(1)}>
           <div className="step-h"><h3><span className="num">1</span>Plan &amp; your details</h3></div>
           <div className="field"><span id="plan-l">Plan</span><PlanPicker plans={plans} groups={groups} value={planId} onChange={setPlanId} /></div>
           <div className="dur"><span>Duration</span><b id="dur">{p ? (p.dur || "1 month") : "1 month or more"}</b></div>
           <label className="field">Your name<input id="name" autoComplete="name" placeholder="e.g. Rahim Uddin" value={f.name} onChange={set("name")} /></label>
           <label className="field" id="emailBox" hidden={sh}>Email to activate on<input id="email" type="email" autoComplete="email" placeholder="you@gmail.com" value={f.email} onChange={set("email")} /></label>
         </div>
-        <div className="step" id="step2">
+        <div className="step" id="step2" onFocus={() => setCur(2)}>
           <div className="step-h"><h3><span className="num">2</span>Payment</h3>{bo && <span className="chip chip-pri">Bank only</span>}</div>
           <div className="pays" id="chips" role="group" aria-label="Payment method">
             {METHODS.map(([v, img, l]) => <button key={v} type="button" className="pay" data-m={v} aria-pressed={mth === v} disabled={bo && v !== "Bank transfer"} onClick={() => setMethod(v)}><img src={"img/" + img} alt="" />{l}{v === "Bank transfer" && <em>Best</em>}</button>)}
@@ -105,7 +106,7 @@ export default function OrderForm({ planId, setPlanId, openTerms, plans, groups 
           </div>
           <div className="total"><span>Total to pay</span><b id="total" ref={totalRef} className={"tnum" + (p ? "" : " none")}>{shown !== null ? tk(shown) : total}</b></div>
         </div>
-        <div className="step" id="step3">
+        <div className="step" id="step3" onFocus={() => setCur(3)}>
           <div className="step-h"><h3><span className="num">3</span>Confirm your payment</h3></div>
           <label className="field"><span id="senderL">{isB ? "Sender bank account number" : "Sender wallet number"}</span><input id="sender" inputMode="numeric" autoComplete="off" maxLength={24} value={f.sender} onChange={set("sender")}
             placeholder={isB ? "Your bank account number" : mth === "Rocket" ? "11 or 12 digit Rocket number" : "11 digit number, 01XXXXXXXXX"} /></label>
