@@ -5,20 +5,23 @@ import { waSvg, fbSvg } from "./svg.js";
 import Header from "./components/Header.jsx";
 import Hero from "./components/Hero.jsx";
 import PlansSection from "./components/PlansSection.jsx";
-import Effects from "./components/Effects.jsx";
+import Showcase from "./components/Showcase.jsx";
 import OrderForm from "./components/OrderForm.jsx";
+import Faq from "./components/Faq.jsx";
 import Footer from "./components/Footer.jsx";
-import FaqDialog from "./components/FaqDialog.jsx";
+import TermsDialog from "./components/TermsDialog.jsx";
+import Effects from "./components/Effects.jsx";
 
-// services shown as tiles in "Our plans" (plans pick their service with "cat" in data/plans.js)
+// Services in "Our plans" (plans pick their service with "cat" in data/plans.js).
+// kind: "ai" or "media" for the filter tabs; highlight: outlined card.
 const GROUPS = [
-  { id: "chatgpt", cat: "chatgpt", title: "ChatGPT", short: "Plus ও Go", sub: "1 মাসের প্ল্যান" },
-  { id: "claude", cat: "claude", title: "Claude", short: "Pro, Max ও 1 বছরের প্ল্যান", sub: "1 মাস ও 1 বছরের প্ল্যান" },
-  { id: "gemini", cat: "gemini", title: "Google Gemini", short: "Gemini Plus + 400 GB storage", sub: "Family Plan · 8 December 2027 পর্যন্ত" },
-  { id: "grok", cat: "grok", title: "Grok AI", short: "Grok Plus + X Premium", sub: "1 মাসের প্ল্যান" },
-  { id: "youtube", cat: "youtube", title: "YouTube Premium", short: "বিজ্ঞাপন ছাড়া YouTube", sub: "1 মাসের প্ল্যান" },
-  { id: "fliki", cat: "fliki", title: "Fliki AI", short: "লেখা থেকে AI ভিডিও", sub: "1 মাসের প্ল্যান" },
-  { id: "elevenlabs", cat: "elevenlabs", title: "ElevenLabs", short: "AI ভয়েস ও ডাবিং", sub: "1 মাসের প্ল্যান" }
+  { id: "chatgpt", cat: "chatgpt", kind: "ai", title: "ChatGPT", short: "Plus ও Go প্ল্যান", sub: "1 মাসের প্ল্যান" },
+  { id: "claude", cat: "claude", kind: "ai", highlight: true, title: "Claude", short: "Pro, Max ও 1 বছরের প্ল্যান", sub: "1 মাস ও 1 বছরের প্ল্যান" },
+  { id: "gemini", cat: "gemini", kind: "ai", title: "Google Gemini", short: "Gemini Plus + 400 GB storage", sub: "Family Plan · 8 December 2027 পর্যন্ত" },
+  { id: "grok", cat: "grok", kind: "ai", title: "Grok AI", short: "Grok Plus + X Premium", sub: "1 মাসের প্ল্যান" },
+  { id: "youtube", cat: "youtube", kind: "media", title: "YouTube Premium", short: "বিজ্ঞাপন ছাড়া YouTube ও Music", sub: "1 মাসের প্ল্যান" },
+  { id: "fliki", cat: "fliki", kind: "media", title: "Fliki AI", short: "লেখা থেকে AI ভিডিও", sub: "1 মাসের প্ল্যান" },
+  { id: "elevenlabs", cat: "elevenlabs", kind: "media", title: "ElevenLabs", short: "AI ভয়েস ও ডাবিং", sub: "1 মাসের প্ল্যান" }
 ];
 
 // plans with an "until" date disappear after that date
@@ -26,7 +29,7 @@ const plans = allPlans.filter(p => !p.until || new Date(p.until).getTime() >= Da
 
 export default function App() {
   const [planId, setPlanId] = useState("");
-  const dlg = useRef(null);
+  const terms = useRef(null);
 
   const order = useCallback(id => {
     setPlanId(id);
@@ -34,31 +37,29 @@ export default function App() {
     if (p) track("select_item", "AddToCart", { content_name: `${p.name} ${p.tag}`, value: p.price, currency: "BDT" });
   }, []);
 
-  const openFaq = useCallback(() => { const d = dlg.current; if (d && !d.open) { if (d.showModal) d.showModal(); else d.setAttribute("open", ""); } }, []);
-  const closeFaq = useCallback(() => { const d = dlg.current; if (d) d.close ? d.close() : d.removeAttribute("open"); }, []);
-  const openTerms = useCallback(() => { openFaq(); const t = document.getElementById("terms"); t.open = true; setTimeout(() => t.scrollIntoView({ behavior: "smooth", block: "start" }), 60); }, [openFaq]);
+  const openTerms = useCallback(() => { const d = terms.current; if (d && !d.open) d.showModal ? d.showModal() : d.setAttribute("open", ""); }, []);
+  const closeTerms = useCallback(() => { const d = terms.current; if (d && d.open) d.close ? d.close() : d.removeAttribute("open"); }, []);
 
-  // #faq / #terms links open the popup
+  // #terms links open the policy popup
   useEffect(() => {
-    const fromHash = () => { if (location.hash === "#terms") openTerms(); else if (location.hash === "#faq") openFaq(); };
+    const fromHash = () => { if (location.hash === "#terms") openTerms(); };
     fromHash(); addEventListener("hashchange", fromHash);
     return () => removeEventListener("hashchange", fromHash);
-  }, [openFaq, openTerms]);
+  }, [openTerms]);
 
-  // sections and cards slide in as they scroll into view
+  // sections fade in as they scroll into view
   useEffect(() => {
     if (!("IntersectionObserver" in window)) return;
-    const groups = [".sec", ".sub", ".fstep", ".fbrand", ".fcol"];
     const vh = innerHeight;
     const io = new IntersectionObserver(es => es.forEach(e => {
       if (!e.isIntersecting) return;
       const el = e.target; io.unobserve(el); el.classList.add("in");
       setTimeout(() => el.classList.remove("rv", "in"), 450 + parseFloat(el.style.getPropertyValue("--d") || 0) * 1000);
     }), { rootMargin: "0px 0px -8% 0px" });
-    groups.forEach(sel => document.querySelectorAll(sel).forEach(el => {
-      if (el.closest(".hero") || el.getBoundingClientRect().top < vh || getComputedStyle(el.parentElement).overflowX === "auto") return;
+    [".sec-h", ".show", ".step", ".faqs details", ".fcol"].forEach(sel => document.querySelectorAll(sel).forEach(el => {
+      if (el.getBoundingClientRect().top < vh) return;
       const sib = [...el.parentElement.children].filter(x => x.matches(sel)).indexOf(el);
-      el.style.setProperty("--d", (Math.min(sib, 3) * 0.04).toFixed(2) + "s");
+      el.style.setProperty("--d", (Math.min(sib, 3) * 0.05).toFixed(2) + "s");
       el.classList.add("rv"); io.observe(el);
     }));
     return () => io.disconnect();
@@ -67,14 +68,18 @@ export default function App() {
   return (
     <>
       <Effects />
-      <Header openFaq={openFaq} />
-      <Hero />
-      <PlansSection groups={GROUPS} plans={plans} onOrder={order} />
-      <OrderForm planId={planId} setPlanId={setPlanId} openTerms={openTerms} plans={plans} />
-      <Footer openFaq={openFaq} openTerms={openTerms} />
-      <FaqDialog ref={dlg} close={closeFaq} />
-      <a className="fbfab" href={FB_LINK} target="_blank" rel="noopener" aria-label="Facebook page" style={{ color: "#fff" }} dangerouslySetInnerHTML={{ __html: fbSvg }} />
-      <a className="wafab" href={WA_LINK} target="_blank" rel="noopener" aria-label="Chat on WhatsApp" style={{ color: "#fff" }} dangerouslySetInnerHTML={{ __html: waSvg }} />
+      <Header />
+      <main>
+        <Hero plans={plans} groups={GROUPS} />
+        <PlansSection groups={GROUPS} plans={plans} onOrder={order} />
+        <Showcase plans={plans} onOrder={order} />
+        <OrderForm planId={planId} setPlanId={setPlanId} openTerms={openTerms} plans={plans} />
+        <Faq openTerms={openTerms} />
+      </main>
+      <Footer openTerms={openTerms} />
+      <TermsDialog ref={terms} close={closeTerms} />
+      <a className="fab fab-fb" href={FB_LINK} target="_blank" rel="noopener" aria-label="Facebook page" dangerouslySetInnerHTML={{ __html: fbSvg }} />
+      <a className="fab fab-wa" href={WA_LINK} target="_blank" rel="noopener" aria-label="Chat on WhatsApp" dangerouslySetInnerHTML={{ __html: waSvg }} />
     </>
   );
 }

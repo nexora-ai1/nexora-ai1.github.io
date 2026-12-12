@@ -1,43 +1,51 @@
 import { useRef, useState } from "react";
 import PlanCard from "./PlanCard.jsx";
+import Icon from "./Icon.jsx";
 import { icons } from "../svg.js";
 import { tk } from "../config.js";
 
-// One section with a tile per service. Clicking a tile opens a popup with all of that service's packs.
-// Every popup is in the page HTML, so Google and link previews still see all prices.
+const FILTERS = [["all", "All"], ["ai", "AI Assistants"], ["media", "Video & Voice"]];
+
+// Service catalog: a card per service; clicking opens a popup with all of its packs (cheapest first).
+// The popups are part of the page HTML, so Google and link previews see every price.
 export default function PlansSection({ groups, plans, onOrder }) {
   const refs = useRef({});
-  const [open, setOpen] = useState(null);
-  const show = id => { const d = refs.current[id]; if (d && !d.open) { d.showModal ? d.showModal() : d.setAttribute("open", ""); setOpen(id); } };
-  const hide = id => { const d = refs.current[id]; if (d && d.open) { d.close ? d.close() : d.removeAttribute("open"); } setOpen(null); };
+  const [filter, setFilter] = useState("all");
+  const show = id => { const d = refs.current[id]; if (d && !d.open) d.showModal ? d.showModal() : d.setAttribute("open", ""); };
+  const hide = id => { const d = refs.current[id]; if (d && d.open) d.close ? d.close() : d.removeAttribute("open"); };
 
-  // packs in each service: cheapest first
   const list = groups.map(g => ({ ...g, items: plans.filter(p => p.cat === g.cat).sort((a, b) => a.price - b.price) })).filter(g => g.items.length);
+  const count = k => k === "all" ? list.length : list.filter(g => g.kind === k).length;
 
   return (
-    <section className="band psec" id="plans"><div className="wrap">
-      <h2 className="sec">Our plans</h2>
-      <p className="sub bn">একটি সার্ভিস বেছে নিন, তার সব প্যাক দেখুন · Full Warranty সহ</p>
-      <div className="ptiles">
+    <section className="sec" id="plans"><div className="wrap">
+      <div className="sec-h">
+        <div><h2>Our plans</h2><p>Pick a service to see its packs. Every plan includes full warranty.</p></div>
+        <div className="tabs" role="tablist" aria-label="Filter services">
+          {FILTERS.map(([k, l]) => <button key={k} type="button" role="tab" className="tab" aria-selected={filter === k} onClick={() => setFilter(k)}>{l} ({count(k)})</button>)}
+        </div>
+      </div>
+      <div className="svcs">
         {list.map(g => {
-          const first = g.items.find(p => p.pop) || g.items[g.items.length - 1], from = Math.min(...g.items.map(p => p.price));
+          const lead = g.items.find(p => p.pop) || g.items[g.items.length - 1], from = Math.min(...g.items.map(p => p.price));
           return (
-            <button type="button" key={g.id} className="ptile" style={{ "--g": first.g, "--glow": first.glow }} onClick={() => show(g.id)} aria-haspopup="dialog">
-              <span className="ptop"><span className={"ic " + first.icon} dangerouslySetInnerHTML={{ __html: icons[first.icon] }} /><span className="pn">{g.items.length} {g.items.length > 1 ? "packs" : "pack"}</span></span>
-              <span className="pt">{g.title}</span>
-              <span className="ps bn">{g.short}</span>
-              <span className="pf">from <b>{tk(from)}</b></span>
-              <span className="pgo">View packs →</span>
+            <button type="button" key={g.id} className={"svc" + (g.highlight ? " hi" : "")} hidden={filter !== "all" && g.kind !== filter} onClick={() => show(g.id)} aria-haspopup="dialog">
+              <span style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+                <span className="svc-top"><span className={"bico " + lead.icon} dangerouslySetInnerHTML={{ __html: icons[lead.icon] }} /><span className="chip chip-mid">{g.items.length} {g.items.length > 1 ? "packs" : "pack"}</span></span>
+                <span><span className="svc-t">{g.title}</span><span className="svc-s bn">{g.short}</span></span>
+                <span className="from">from <b className="tnum">{tk(from)}</b></span>
+              </span>
+              <span className={"btn " + (g.highlight ? "btn-pri" : "btn-sec")}>View packs <Icon n="arrow" /></span>
             </button>
           );
         })}
       </div>
       {list.map(g => (
-        <dialog key={g.id} className="dlg pdlg" id={"packs-" + g.id} aria-labelledby={"pt-" + g.id} ref={el => { refs.current[g.id] = el; }}
-          onClick={e => { if (e.target === e.currentTarget) hide(g.id); }} onClose={() => setOpen(null)}>
-          <div className="dlgh"><h3 id={"pt-" + g.id}>{g.title} <span className="bn">· {g.sub}</span></h3><button type="button" className="dlgx" aria-label="Close" onClick={() => hide(g.id)}>✕</button></div>
-          <div className="dlgb">
-            <div className={"plans pgrid n" + Math.min(g.items.length, 3)}>
+        <dialog key={g.id} className="dlg" id={"packs-" + g.id} aria-labelledby={"pt-" + g.id} ref={el => { refs.current[g.id] = el; }}
+          onClick={e => { if (e.target === e.currentTarget) hide(g.id); }}>
+          <div className="dlg-h"><h3 id={"pt-" + g.id}>{g.title} <span className="bn">· {g.sub}</span></h3><button type="button" className="dlg-x" aria-label="Close" onClick={() => hide(g.id)}><Icon n="close" /></button></div>
+          <div className="dlg-b">
+            <div className={"packs n" + Math.min(g.items.length, 3)}>
               {g.items.map(p => <PlanCard key={p.id} p={p} onOrder={id => { hide(g.id); onOrder(id); }} />)}
             </div>
           </div>

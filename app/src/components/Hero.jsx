@@ -1,27 +1,43 @@
-import { heroArt, highlights } from "../svg.js";
+import Icon from "./Icon.jsx";
+import { tk } from "../config.js";
 
-// fixed positions so the prerendered HTML and the browser match
-const SPARKS = [[6,18,0,6],[14,72,1.2,4],[22,40,2.4,5],[31,86,.6,4],[44,12,3.1,6],[52,64,1.8,4],[61,30,.3,5],[68,82,2.7,6],[77,20,1.5,4],[85,58,3.6,5],[92,36,.9,6],[97,78,2.1,4],[38,52,4,3],[73,46,4.4,3]];
-
-export default function Hero() {
+export default function Hero({ plans, groups }) {
+  const ex = plans.find(p => p.id === "claude") || plans[0];
+  const svc = groups.filter(g => plans.some(p => p.cat === g.cat)).length;
+  const min = Math.min(...plans.map(p => p.price));
   return (
-    <section className="band hero" id="top">
-      <div className="sparkles" aria-hidden="true">{SPARKS.map(([x, y, d, z], i) => <i key={i} style={{ left: x + "%", top: y + "%", animationDelay: d + "s", width: z, height: z }} />)}</div>
-      <div className="wrap">
-      <div className="top">
-        <div className="htxt">
-          <h1>Premium <span>AI Subscriptions</span></h1>
-          <p className="lead">Get your favorite AI tools at the best price.</p>
-          <div className="cta"><a className="btn pri big" href="#plans">View Plans</a><a className="btn ghost big" href="#order">Order Now <span aria-hidden="true">→</span></a></div>
+    <>
+      <section className="hero" id="top"><div className="wrap hero-grid">
+        <div className="hero-l">
+          <div className="hero-k"><span className="chip chip-ok">Bank · bKash · Nagad · Rocket · Upay</span><span>Premium AI subscriptions in Bangladesh</span></div>
+          <h1>Premium AI Subscriptions at the <span>Best Price</span></h1>
+          <p className="lead">Get ChatGPT, Claude, Gemini, Grok, YouTube Premium and creator tools activated on your own email, with full warranty and fast ordering on WhatsApp.</p>
+          <div className="cta">
+            <a className="btn btn-pri btn-lg" href="#plans">View Plans</a>
+            <a className="btn btn-sec btn-lg" href="#order">Order Now <Icon n="arrow" /></a>
+          </div>
         </div>
-        <div className="heroart" aria-label="Order confirmed: payment received and subscription activated" dangerouslySetInnerHTML={{ __html: heroArt }} />
-      </div>
-      <div className="hwhy" id="why">
-        <p className="hwhy-t">Why Nexora AI?</p>
-        <ul className="hl">
-          {highlights.map(h => <li key={h.title} style={{ "--hc": h.color }}><span className="hlic" dangerouslySetInnerHTML={{ __html: h.svg }} /><b>{h.title}</b></li>)}
-        </ul>
-      </div>
-    </div></section>
+        <div className="bento" aria-label="Example order">
+          <div className="confirm">
+            <div className="confirm-top">
+              <div className="confirm-who"><span className="dot-ok"><Icon n="check" /></span><div><b>Order Confirmed</b><small>{ex.name} {ex.tag} · {ex.dur || "1 month"}</small></div></div>
+              <span className="chip chip-ok">Activated</span>
+            </div>
+            <div className="confirm-row"><span>Paid via bKash</span><strong className="tnum">{tk(ex.price)}</strong></div>
+          </div>
+          <ul className="pillars" id="why">
+            <li className="pillar"><Icon n="shield" style={{ color: "var(--pri)" }} /><div><b>Full Warranty</b><small>Fixed or replaced during your plan</small></div></li>
+            <li className="pillar"><Icon n="mail" style={{ color: "var(--sec)" }} /><div><b>Personal Email Activation</b><small>Your own account and history</small></div></li>
+            <li className="pillar"><Icon n="bolt" style={{ color: "var(--ok)" }} /><div><b>Fast Activation</b><small>Order and support on WhatsApp</small></div></li>
+          </ul>
+        </div>
+      </div></section>
+      <section aria-label="At a glance"><div className="wrap stats">
+        <div className="stat"><b className="tnum">{svc} services</b><span>ChatGPT, Claude, Gemini and more</span></div>
+        <div className="stat"><b className="tnum">{plans.length} packs</b><span>Starting from {tk(min)}</span></div>
+        <div className="stat"><b className="p">Full warranty</b><span>On every plan we sell</span></div>
+        <div className="stat"><b className="tnum">5 ways to pay</b><span>Bank, bKash, Nagad, Rocket, Upay</span></div>
+      </div></section>
+    </>
   );
 }

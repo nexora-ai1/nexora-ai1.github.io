@@ -1,11 +1,12 @@
-import { logoSvg } from "../svg.js";
+import Logo from "./Logo.jsx";
+import Icon from "./Icon.jsx";
 
-export default function Header({ openFaq }) {
+export default function Header() {
   return (
-    <header><div className="nav">
-      <a className="logo" href="#top"><span style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: logoSvg("lg") }} /><span>Nexora <b>AI</b></span></a>
-      <nav><a href="#plans">Plans</a><a href="#why">Why us</a><a href="#order">How to buy</a><a href="#faq" onClick={e => { e.preventDefault(); openFaq(); }}>FAQ</a><a href="#contact">Contact</a></nav>
-      <a className="btn pri" href="#order">Order now</a>
+    <header className="top"><div className="wrap">
+      <Logo />
+      <nav className="main" aria-label="Primary navigation"><a href="#plans">Plans</a><a href="#why">Why us</a><a href="#order">How to buy</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+      <a className="btn btn-pri" href="#order">Order now</a>
     </div></header>
   );
 }
