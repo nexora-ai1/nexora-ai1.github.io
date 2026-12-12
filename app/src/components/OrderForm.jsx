@@ -116,7 +116,7 @@ export default function OrderForm({ planId, setPlanId, openTerms, plans }) {
           <p className="err bn" id="err" hidden={!err}>{err}</p>
           <p className="agree">By placing this order you agree to our <a href="#terms" onClick={e => { e.preventDefault(); openTerms(); }}>Terms &amp; Refund Policy</a>.</p>
           <div style={{ marginTop: "auto", display: "flex", flexDirection: "column", gap: 12 }}>
-            <button className="btn btn-pri btn-lg btn-block" type="submit"><Icon n="check" />Confirm order</button>
+            <button className="btn btn-ok btn-lg btn-block" type="submit"><Icon n="check" />Confirm order</button>
             <div className="ready" id="ready" hidden={!ready}>
               <p className="bn"><b>✓ আপনার অর্ডার তৈরি!</b> WhatsApp খুলছে, সেখানে শুধু Send চাপুন। না খুললে নিচের বাটনে চাপ দিন।</p>
               <p className="msg" id="msg">{ready && ready.text}</p>

@@ -301,3 +301,14 @@ footer.foot{border-top:1px solid var(--line);background:var(--low);padding:32px 
 .dlg.brand .plan:hover{border-color:var(--b);transform:translateY(-3px);background:linear-gradient(180deg,color-mix(in srgb,var(--b) 9%,#fff),#fff 55%);box-shadow:inset 0 0 0 1px var(--b),0 16px 32px -18px color-mix(in srgb,var(--b) 70%,transparent)}
 .dlg.brand .plan:hover .btn-sec{background:var(--b);border-color:var(--b);color:#fff}
 .dlg.brand .plan:hover .badge{background:var(--b);color:#fff}
+/* order steps: one color each (blue, orange, green) */
+#step1{--s:#4059AA}#step2{--s:#C2410C}#step3{--s:#15803D}
+.step[id]{border-color:color-mix(in srgb,var(--s) 35%,#fff);background:linear-gradient(180deg,color-mix(in srgb,var(--s) 9%,#fff) 0,#fff 140px);box-shadow:inset 0 4px 0 var(--s)}
+.step[id] .num{background:var(--s)}
+.step[id] .step-h h3{color:color-mix(in srgb,var(--s) 70%,#000)}
+.step[id] input:focus,.step[id] select:focus{border-color:var(--s);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--s) 15%,transparent)}
+.step[id]:focus-within{border-color:var(--s);box-shadow:inset 0 4px 0 var(--s),0 0 0 3px color-mix(in srgb,var(--s) 14%,transparent)}
+.step[id].flash{box-shadow:inset 0 4px 0 var(--s),0 0 0 4px color-mix(in srgb,var(--s) 28%,transparent)}
+a.tab[href="#step1"]{color:#4059AA}a.tab[href="#step2"]{color:#C2410C}a.tab[href="#step3"]{color:#15803D}
+.btn-ok{background:#16A34A;border-color:#16A34A;color:#fff}
+.btn-ok:hover{background:#15803D;border-color:#15803D}
