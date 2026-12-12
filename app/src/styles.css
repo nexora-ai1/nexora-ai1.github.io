@@ -244,7 +244,7 @@ footer.foot{border-top:1px solid var(--line);background:var(--low);padding:32px 
 .fcol a:hover{color:var(--pri)}
 .fcol p{margin:0;line-height:21px}
 .fpay{display:flex;flex-wrap:wrap;gap:6px}
-.fpay span{padding:4px 12px;border-radius:var(--r-md);background:var(--card);border:1px solid var(--line);color:var(--ink);font:600 12px var(--body)}
+.fpay span{display:inline-flex;align-items:center;gap:6px;padding:5px 12px 5px 6px;border-radius:var(--r-md);background:var(--card);border:1px solid var(--line);color:var(--ink);font:600 12px var(--body)}
 .fbot{margin-top:24px;border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:8px;font:600 12px var(--body);color:var(--soft)}
 @media(min-width:640px){.fbot{flex-direction:row;justify-content:space-between;align-items:center}}
 
@@ -351,3 +351,4 @@ a.tab[href="#step1"]{color:#4059AA}a.tab[href="#step2"]{color:#C2410C}a.tab[href
 .ftab[aria-selected=true]{background:var(--t);border-color:var(--t);color:#fff;box-shadow:0 6px 16px -8px color-mix(in srgb,var(--t) 80%,transparent)}
 .ftab .ripple{background:rgba(255,255,255,.35)}
 .sm-pill{margin-left:auto;padding:5px 12px;border-radius:999px;background:var(--pm,var(--pri));color:#fff;font:700 13px var(--body);letter-spacing:.2px;box-shadow:0 6px 14px -6px color-mix(in srgb,var(--pm,var(--pri)) 80%,transparent)}
+.fpay img{width:30px;height:20px;object-fit:contain;background:#fff;border-radius:4px}
