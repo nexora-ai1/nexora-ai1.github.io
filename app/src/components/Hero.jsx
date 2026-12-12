@@ -9,7 +9,6 @@ export default function Hero({ plans, groups }) {
     <>
       <section className="hero" id="top"><div className="wrap hero-grid">
         <div className="hero-l">
-          <div className="hero-k"><span className="chip chip-ok">Bank · bKash · Nagad · Rocket · Upay</span><span>Premium AI subscriptions in Bangladesh</span></div>
           <h1>Premium AI Subscriptions at the <span>Best Price</span></h1>
           <p className="lead">Get ChatGPT, Claude, Gemini, Grok, YouTube Premium and creator tools activated on your own email, with full warranty and fast ordering on WhatsApp.</p>
           <div className="cta">

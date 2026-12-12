@@ -69,7 +69,6 @@ nav.main a:hover{color:var(--ink)}
 .hero-grid{display:grid;gap:32px;align-items:center}
 @media(min-width:1024px){.hero-grid{grid-template-columns:7fr 5fr}}
 .hero-l{display:flex;flex-direction:column;gap:16px}
-.hero-k{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font:600 12px var(--body);color:var(--soft)}
 .hero h1{font-size:34px;line-height:40px;letter-spacing:-.5px;font-weight:700;text-wrap:balance}
 @media(min-width:768px){.hero h1{font-size:52px;line-height:58px;letter-spacing:-1px}}
 .hero h1 span{color:var(--pri)}
