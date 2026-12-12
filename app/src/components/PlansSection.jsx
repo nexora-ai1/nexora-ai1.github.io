@@ -22,7 +22,7 @@ export default function PlansSection({ groups, plans, onOrder }) {
       <div className="sec-h">
         <div><h2>Our plans</h2><p>Pick a service to see its packs. Every plan includes full warranty.</p></div>
         <div className="tabs" role="tablist" aria-label="Filter services">
-          {FILTERS.map(([k, l]) => <button key={k} type="button" role="tab" className="tab" aria-selected={filter === k} onClick={() => setFilter(k)}>{l} ({count(k)})</button>)}
+          {FILTERS.map(([k, l]) => <button key={k} type="button" role="tab" className="tab ftab" data-f={k} aria-selected={filter === k} onClick={() => setFilter(k)}>{l} ({count(k)})</button>)}
         </div>
       </div>
       <div className="svcs">

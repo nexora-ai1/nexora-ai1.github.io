@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { WA, PAY, BANK, ORDERS_URL, tk, track } from "../config.js";
 import Icon from "./Icon.jsx";
+import PlanPicker from "./PlanPicker.jsx";
 
 const METHODS = [["Bank transfer", "primebank.png?v=1", "Bank"], ["bKash", "bkash.png?v=2", "bKash"], ["Nagad", "nagad.png?v=2", "Nagad"], ["Rocket", "rocket.png?v=2", "Rocket"], ["Upay", "upay.png?v=2", "Upay"]];
 
@@ -12,7 +13,7 @@ function CopyBtn({ value }) {
 
 const flash = id => setTimeout(() => { const t = document.getElementById(id); if (!t) return; t.classList.add("flash"); setTimeout(() => t.classList.remove("flash"), 1200); }, 350);
 
-export default function OrderForm({ planId, setPlanId, openTerms, plans }) {
+export default function OrderForm({ planId, setPlanId, openTerms, plans, groups }) {
   const [method, setMethod] = useState("Bank transfer");
   const [f, setF] = useState({ name: "", email: "", sender: "", trx: "" });
   const [err, setErr] = useState("");
@@ -79,10 +80,7 @@ export default function OrderForm({ planId, setPlanId, openTerms, plans }) {
       <form id="f" className="order" noValidate onSubmit={submit}>
         <div className="step" id="step1">
           <div className="step-h"><h3><span className="num">1</span>Plan &amp; your details</h3></div>
-          <label className="field">Plan<select id="plan" value={planId} onChange={e => setPlanId(e.target.value)}>
-            <option value="" disabled>Choose a plan</option>
-            {plans.map(x => <option key={x.id} value={x.id}>{x.name} {x.tag} — {tk(x.price)} ({x.dur || "1 month"})</option>)}
-          </select></label>
+          <div className="field"><span id="plan-l">Plan</span><PlanPicker plans={plans} groups={groups} value={planId} onChange={setPlanId} /></div>
           <div className="dur"><span>Duration</span><b id="dur">{p ? (p.dur || "1 month") : "1 month or more"}</b></div>
           <label className="field">Your name<input id="name" autoComplete="name" placeholder="e.g. Rahim Uddin" value={f.name} onChange={set("name")} /></label>
           <label className="field" id="emailBox" hidden={sh}>Email to activate on<input id="email" type="email" autoComplete="email" placeholder="you@gmail.com" value={f.email} onChange={set("email")} /></label>
