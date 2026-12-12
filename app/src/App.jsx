@@ -15,7 +15,7 @@ import Effects from "./components/Effects.jsx";
 // kind: "ai" or "media" for the filter tabs; highlight: outlined card.
 const GROUPS = [
   { id: "chatgpt", cat: "chatgpt", kind: "ai", title: "ChatGPT", short: "Plus ও Go প্ল্যান", sub: "1 মাসের প্ল্যান" },
-  { id: "claude", cat: "claude", kind: "ai", highlight: true, title: "Claude", short: "Pro, Max ও 1 বছরের প্ল্যান", sub: "1 মাস ও 1 বছরের প্ল্যান" },
+  { id: "claude", cat: "claude", kind: "ai", title: "Claude", short: "Pro, Max ও 1 বছরের প্ল্যান", sub: "1 মাস ও 1 বছরের প্ল্যান" },
   { id: "gemini", cat: "gemini", kind: "ai", title: "Google Gemini", short: "Gemini Plus + 400 GB storage", sub: "Family Plan · 8 December 2027 পর্যন্ত" },
   { id: "grok", cat: "grok", kind: "ai", title: "Grok AI", short: "Grok Plus + X Premium", sub: "1 মাসের প্ল্যান" },
   { id: "youtube", cat: "youtube", kind: "media", title: "YouTube Premium", short: "বিজ্ঞাপন ছাড়া YouTube ও Music", sub: "1 মাসের প্ল্যান" },
