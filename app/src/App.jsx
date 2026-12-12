@@ -14,6 +14,7 @@ import FaqDialog from "./components/FaqDialog.jsx";
 const GROUPS = [
   { id: "chatgpt", cat: "chatgpt", title: "ChatGPT", short: "Plus ও Go", sub: "1 মাসের প্ল্যান" },
   { id: "claude", cat: "claude", title: "Claude", short: "Pro, Max ও 1 বছরের প্ল্যান", sub: "1 মাস ও 1 বছরের প্ল্যান" },
+  { id: "gemini", cat: "gemini", title: "Google Gemini", short: "Gemini Plus + 400 GB storage", sub: "Family Plan · 8 December 2027 পর্যন্ত" },
   { id: "grok", cat: "grok", title: "Grok AI", short: "Grok Plus + X Premium", sub: "1 মাসের প্ল্যান" },
   { id: "youtube", cat: "youtube", title: "YouTube Premium", short: "বিজ্ঞাপন ছাড়া YouTube", sub: "1 মাসের প্ল্যান" },
   { id: "fliki", cat: "fliki", title: "Fliki AI", short: "লেখা থেকে AI ভিডিও", sub: "1 মাসের প্ল্যান" },

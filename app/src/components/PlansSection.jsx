@@ -20,7 +20,7 @@ export default function PlansSection({ groups, plans, onOrder }) {
       <p className="sub bn">একটি সার্ভিস বেছে নিন, তার সব প্যাক দেখুন · Full Warranty সহ</p>
       <div className="ptiles">
         {list.map(g => {
-          const first = g.items[0], from = Math.min(...g.items.map(p => p.price));
+          const first = g.items.find(p => p.pop) || g.items[g.items.length - 1], from = Math.min(...g.items.map(p => p.price));
           return (
             <button type="button" key={g.id} className="ptile" style={{ "--g": first.g, "--glow": first.glow }} onClick={() => show(g.id)} aria-haspopup="dialog">
               <span className="ptop"><span className={"ic " + first.icon} dangerouslySetInnerHTML={{ __html: icons[first.icon] }} /><span className="pn">{g.items.length} {g.items.length > 1 ? "packs" : "pack"}</span></span>
