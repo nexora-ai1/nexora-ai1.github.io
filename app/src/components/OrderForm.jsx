@@ -99,9 +99,8 @@ export default function OrderForm({ planId, setPlanId, openTerms, plans, groups 
               <div className="prow"><span>Branch</span><div><strong>{BANK.branch}</strong></div></div>
               <div className="prow"><span>Routing no.</span><div><strong className="tnum">{BANK.routing}</strong><CopyBtn value={BANK.routing} /></div></div>
             </> : <>
-              <div className="paybox-h"><img src={`img/${mth.toLowerCase()}.png?v=2`} alt="" /><div><b>{mth} Send Money</b><small>Send {amt} to this personal number</small></div></div>
+              <div className="paybox-h"><img src={`img/${mth.toLowerCase()}.png?v=2`} alt="" /><b>{mth}</b><span className="sm-pill">Send Money</span></div>
               <div className="prow"><span>{mth} number</span><div><strong className="tnum" style={{ fontSize: 18 }}>{PAY[mth]}</strong><CopyBtn value={PAY[mth]} /></div></div>
-              <p className="pnote">Send Money only. Please do not use Cash Out or Payment.</p>
             </>}
           </div>
           <div className="total"><span>Total to pay</span><b id="total" ref={totalRef} className={"tnum" + (p ? "" : " none")}>{shown !== null ? tk(shown) : total}</b></div>
