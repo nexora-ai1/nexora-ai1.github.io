@@ -35,7 +35,6 @@ export default function Hero({ plans, groups }) {
         <div className="stat"><b className="tnum">{svc} services</b><span>ChatGPT, Claude, Gemini and more</span></div>
         <div className="stat"><b className="tnum">{plans.length} packs</b><span>Starting from {tk(min)}</span></div>
         <div className="stat"><b className="p">Full warranty</b><span>On every plan we sell</span></div>
-        <div className="stat"><b className="tnum">5 ways to pay</b><span>Bank, bKash, Nagad, Rocket, Upay</span></div>
       </div></section>
     </>
   );
