@@ -2,7 +2,7 @@ import { forwardRef } from "react";
 import Icon from "./Icon.jsx";
 
 const FAQ = [
-  ["কোন Email এ Active হবে?", "আপনার নিজের Personal Gmail/Email এ Active করে দেওয়া হবে, আলাদা account লাগবে না। Gemini Family Plan এ আপনার Gmail family group এ যোগ করা হয়।"],
+  ["কোন Email এ Active হবে?", "আপনার নিজের Personal Gmail/Email এ Active করে দেওয়া হবে, আলাদা account লাগবে না।"],
   ["কোন কোন ভাবে Payment করা যায়?", "Prime Bank transfer, bKash, Nagad, Rocket ও Upay. Claude Max ও Claude Pro 1 Year শুধু Bank transfer এ নেওয়া হয়।"],
   ["Warranty কি?", "প্ল্যানের মেয়াদের মধ্যে কাজ না করলে আমরা ঠিক করে দেব অথবা রিপ্লেস করে দেব, কোনো অতিরিক্ত টাকা লাগবে না।"],
   ["কতক্ষণে Active হয়?", "Payment confirm হওয়ার পর সাধারণত কয়েক ঘণ্টার মধ্যে Active করে দেওয়া হয়।"],

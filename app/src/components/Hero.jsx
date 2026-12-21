@@ -10,7 +10,7 @@ export default function Hero({ plans, groups }) {
       <section className="hero" id="top"><div className="wrap hero-grid">
         <div className="hero-l">
           <h1>Premium AI Subscriptions at the <span>Best Price</span></h1>
-          <p className="lead">Get <b className="hb" style={{ "--b": "#10A37F" }}>ChatGPT</b>, <b className="hb" style={{ "--b": "#D97757" }}>Claude</b>, <b className="hb" style={{ "--b": "#7C5CFF" }}>Gemini</b>, <b className="hb" style={{ "--b": "#334155" }}>Grok</b>, <b className="hb" style={{ "--b": "#FF0033" }}>YouTube Premium</b> and creator tools activated on your own email, with <b className="hl-ok">full warranty</b>.</p>
+          <p className="lead">Get <b className="hb" style={{ "--b": "#10A37F" }}>ChatGPT</b>, <b className="hb" style={{ "--b": "#D97757" }}>Claude</b>, <b className="hb" style={{ "--b": "#334155" }}>Grok</b>, <b className="hb" style={{ "--b": "#FF0033" }}>YouTube Premium</b> and creator tools activated on your own email, with <b className="hl-ok">full warranty</b>.</p>
           <div className="cta">
             <a className="btn btn-pri btn-lg" href="#plans">View Plans</a>
             <a className="btn btn-ok-soft btn-lg" href="#order">Order Now <Icon n="arrow" /></a>
@@ -26,7 +26,7 @@ export default function Hero({ plans, groups }) {
                 <div className="art-msg ai"><span className="art-spark">✦</span><span className="art-lines"><i /><i /><i /></span></div>
               </div>
             </div>
-            {["gpt", "claude", "gemini", "grok", "youtube", "eleven"].map((k, i) => <span key={k} className={"art-ico bico " + k + " a" + i} dangerouslySetInnerHTML={{ __html: icons[k] }} />)}
+            {["gpt", "claude", "fliki", "grok", "youtube", "eleven"].map((k, i) => <span key={k} className={"art-ico bico " + k + " a" + i} dangerouslySetInnerHTML={{ __html: icons[k] }} />)}
           </div>
           <ul className="pills" id="why">
             <li><Icon n="shield" />Full warranty</li>
@@ -36,7 +36,7 @@ export default function Hero({ plans, groups }) {
         </div>
       </div></section>
       <section aria-label="At a glance"><div className="wrap stats">
-        <div className="stat"><b className="tnum">{svc} services</b><span>ChatGPT, Claude, Gemini and more</span></div>
+        <div className="stat"><b className="tnum">{svc} services</b><span>ChatGPT, Claude, Grok and more</span></div>
         <div className="stat"><b className="tnum">{plans.length} packs</b><span>Starting from {tk(min)}</span></div>
         <div className="stat"><b className="p">Full warranty</b><span>On every plan we sell</span></div>
       </div></section>
