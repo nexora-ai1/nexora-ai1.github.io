@@ -6,3 +6,4 @@ wrangler.jsonc
 .assetsignore
 .nojekyll
 orders-apps-script.gs
+README.md
