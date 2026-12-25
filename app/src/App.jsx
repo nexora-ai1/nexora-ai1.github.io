@@ -14,7 +14,7 @@ import Effects from "./components/Effects.jsx";
 // Services in "Our plans" (plans pick their service with "cat" in data/plans.js).
 // kind: "ai" or "media" for the filter tabs; color: brand color for the card and its packs popup.
 const GROUPS = [
-  { id: "chatgpt", color: "#10A37F", cat: "chatgpt", kind: "ai", title: "ChatGPT", short: "Shared, Go ও Plus প্ল্যান", sub: "1 মাসের প্ল্যান" },
+  { id: "chatgpt", color: "#10A37F", cat: "chatgpt", kind: "ai", title: "ChatGPT", short: "Go ও Plus প্ল্যান", sub: "1 মাসের প্ল্যান" },
   { id: "claude", color: "#D97757", cat: "claude", kind: "ai", title: "Claude", short: "Pro, Max ও 1 বছরের প্ল্যান", sub: "1 মাস ও 1 বছরের প্ল্যান" },
   { id: "grok", color: "#334155", cat: "grok", kind: "ai", title: "Grok AI", short: "Grok Plus + X Premium", sub: "1 মাসের প্ল্যান" },
   { id: "youtube", color: "#FF0033", cat: "youtube", kind: "media", title: "YouTube Premium", short: "বিজ্ঞাপন ছাড়া YouTube ও Music", sub: "1 মাসের প্ল্যান" },

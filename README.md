@@ -8,7 +8,6 @@ Website of Nexora AI, an independent reseller of AI subscriptions in Bangladesh.
 
 | Service | Plan | Price | Validity |
 |---|---|---|---|
-| ChatGPT | Shared | ৳300 | 1 month |
 | ChatGPT | Go | ৳720 | 1 month |
 | ChatGPT | Plus | ৳2,720 | 1 month |
 | Claude | Pro | ৳2,720 | 1 month |
