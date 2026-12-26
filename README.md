@@ -4,6 +4,18 @@ Website of Nexora AI, an independent reseller of AI subscriptions in Bangladesh.
 
 **Live site:** https://shop.nexora-ai-bd.workers.dev/
 
+![Home page](app/docs/home.jpg)
+
+![Plans section](app/docs/plans.jpg)
+
+## How ordering works
+
+1. Pick a service and open its packs.
+2. Choose a payment method: bank transfer, bKash, Nagad, Rocket or Upay. Claude Max and Claude Pro · 1 Year are bank transfer only.
+3. Enter the transaction ID and confirm. The order opens in WhatsApp, ready to send.
+
+Plans are activated on the customer's own email, with full warranty.
+
 ## Plans
 
 | Service | Plan | Price | Validity |
@@ -25,11 +37,14 @@ The website always has the current prices.
 
 ## Code
 
-Built with React and Vite. Orders are sent through WhatsApp.
+Built with React and Vite. The page is pre-rendered, so search engines see every plan and price.
 
 - `app/src/data/plans.js`: plans, prices and features
 - `app/src/config.js`: contact and payment details
-- `app/src/components/`: page sections
+- `app/src/components/`: page sections (`Hero.jsx` has the colored panels, `PlansSection.jsx` the service cards)
+- `app/src/styles.css`: the design; colors and fonts are at the top
+- `app/docs/`: screenshots for this README
+- `img/`: logos and the link preview image
 - `index.html`, `assets/`: built site, do not edit by hand
 
 ```bash
