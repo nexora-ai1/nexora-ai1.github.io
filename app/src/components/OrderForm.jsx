@@ -65,7 +65,8 @@ export default function OrderForm({ planId, setPlanId, openTerms, plans, groups 
       } catch (e) {}
     }
     track("generate_lead", "Lead", { content_name: `${p.name} ${p.tag}`, value: p.price, currency: "BDT", payment_method: mth });
-    window.location.href = link;
+    // inside a preview frame WhatsApp cannot load, so there the customer uses the "Send order" button
+    if (window.top === window) window.location.href = link;
   };
 
   return (
