@@ -12,6 +12,7 @@ export default function Footer({ openTerms }) {
         <div className="fcol"><h4>We accept</h4><div className="fpay">{[["primebank.png?v=1", "Prime Bank"], ["bkash.png?v=2", "bKash"], ["nagad.png?v=2", "Nagad"], ["rocket.png?v=2", "Rocket"], ["upay.png?v=2", "Upay"]].map(([img, l]) => <span key={l} title={l}><img src={"img/" + img} alt={l} loading="lazy" /></span>)}</div></div>
       </div>
       <div className="fbot"><span>© 2026 Nexora AI. All rights reserved.</span><span>Nexora AI is an independent reseller and is not affiliated with the AI companies whose plans we sell.</span></div>
-    </div></footer>
+    </div>
+    <div className="wordmark" aria-hidden="true">Nexora AI</div></footer>
   );
 }

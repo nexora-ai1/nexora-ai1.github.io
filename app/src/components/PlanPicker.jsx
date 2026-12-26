@@ -8,7 +8,7 @@ export default function PlanPicker({ plans, groups, value, onChange }) {
   const [open, setOpen] = useState(false);
   const box = useRef(null), list = useRef(null);
   const sel = plans.find(p => p.id === value);
-  const color = cat => (groups.find(g => g.cat === cat) || {}).color || "#9B2F00";
+  const color = cat => (groups.find(g => g.cat === cat) || {}).color || "#3F2FEE";
 
   useEffect(() => {
     if (!open) return;

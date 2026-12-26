@@ -18,9 +18,9 @@ export default function PlansSection({ groups, plans, onOrder }) {
   const count = k => k === "all" ? list.length : list.filter(g => g.kind === k).length;
 
   return (
-    <section className="sec" id="plans"><div className="wrap">
+    <section className="sec grey" id="plans"><div className="wrap">
       <div className="sec-h">
-        <div><h2>Our plans</h2><p>Pick a service to see its packs. Every plan includes full warranty.</p></div>
+        <div><h2>Our plans. <span className="tail">Pick a service to see its packs</span></h2><p>Every plan includes full warranty.</p></div>
         <div className="tabs" role="tablist" aria-label="Filter services">
           {FILTERS.map(([k, l]) => <button key={k} type="button" role="tab" className="tab ftab" data-f={k} aria-selected={filter === k} onClick={() => setFilter(k)}>{l} ({count(k)})</button>)}
         </div>
@@ -30,12 +30,14 @@ export default function PlansSection({ groups, plans, onOrder }) {
           const lead = g.items.find(p => p.pop) || g.items[g.items.length - 1], from = Math.min(...g.items.map(p => p.price));
           return (
             <button type="button" key={g.id} className="svc" style={{ "--b": g.color }} hidden={filter !== "all" && g.kind !== filter} onClick={() => show(g.id)} aria-haspopup="dialog">
-              <span style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-                <span className="svc-top"><span className={"bico " + lead.icon} dangerouslySetInnerHTML={{ __html: icons[lead.icon] }} /><span className="chip chip-mid">{g.items.length} {g.items.length > 1 ? "packs" : "pack"}</span></span>
-                <span><span className="svc-t">{g.title}</span><span className="svc-s bn">{g.short}</span></span>
-                <span className="from">from <b className="tnum">{tk(from)}</b></span>
+              <span className="svc-art"><span className={"bico " + lead.icon} dangerouslySetInnerHTML={{ __html: icons[lead.icon] }} /><span className="chip">{g.items.length} {g.items.length > 1 ? "packs" : "pack"}</span></span>
+              <span className="svc-in">
+                <span className="svc-row">
+                  <span><span className="svc-t">{g.title}</span><span className="svc-s bn">{g.short}</span></span>
+                  <span className="from">from <b className="tnum">{tk(from)}</b></span>
+                </span>
+                <span className="btn btn-sec">View packs <Icon n="arrow" /></span>
               </span>
-              <span className="btn btn-sec">View packs <Icon n="arrow" /></span>
             </button>
           );
         })}

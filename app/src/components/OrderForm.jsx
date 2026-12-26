@@ -69,9 +69,9 @@ export default function OrderForm({ planId, setPlanId, openTerms, plans, groups 
   };
 
   return (
-    <section className="sec" id="order"><div className="wrap">
+    <section className="sec dark" id="order"><div className="wrap">
       <div className="sec-h">
-        <div><h2>Order your plan</h2><p>Three quick steps. Your order is sent straight to us on WhatsApp.</p></div>
+        <div><h2>Order your plan <span className="tail">in three quick steps</span></h2><p>Your order is sent straight to us on WhatsApp.</p></div>
         <div className="tabs" aria-label="Steps">
           <a className="tab stab" href="#step1" aria-current={cur === 1 ? "step" : undefined} onClick={() => { setCur(1); flash("step1"); }} style={{ textDecoration: "none" }}>1 · Plan</a>
           <a className="tab stab" href="#step2" aria-current={cur === 2 ? "step" : undefined} onClick={() => { setCur(2); flash("step2"); }} style={{ textDecoration: "none" }}>2 · Payment</a>
